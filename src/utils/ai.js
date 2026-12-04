@@ -28,7 +28,7 @@ export async function getRecipeFromChefClaude(ingredientsArray) {
     
     // Call the Claude Project
     const msg = await anthropic.messages.create({
-        model: "claude-3-haiku-20240307", // Chose the Claude model
+        model: "claude-haiku-4-5-20251001",
         max_tokens: 1024, // Maximum length of the generated response
         system: SYSTEM_PROMPT, // Pass in the system instructions
         messages: [

@@ -63,6 +63,24 @@ main {
     margin-right: 5px;
 }
 
+.provider-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 400px;
+    color: #475467;
+    font-size: 0.875rem;
+}
+
+.provider-selector select {
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    background: white;
+    padding: 8px 10px;
+    color: #141413;
+}
+
 ul.ingredients-list {
     margin-bottom: 48px;
 }

@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid'; // Generates unique IDs for each ingredient
-import { getRecipeFromHuggingFace } from '../utils/ai';
+import {
+  getRecipeFromChefClaude,
+  getRecipeFromHuggingFace,
+} from '../utils/ai';
 
 
 import ListIngredients from './IngredientsList'; // Component to display the ingredient list and recipe button
@@ -18,6 +21,7 @@ export default function IngredientsList() {
   const [recipe, setRecipe] = useState("");
   const [recipeError, setRecipeError] = useState("");
   const [isLoadingRecipe, setIsLoadingRecipe] = useState(false);
+  const [provider, setProvider] = useState("claude");
 
  
   // TODO Change comment
@@ -27,7 +31,11 @@ export default function IngredientsList() {
     setIsLoadingRecipe(true);
 
     try {
-      const recipeMarkdown = await getRecipeFromHuggingFace(ingredientNames);
+      const getRecipeFromProvider =
+        provider === "claude"
+          ? getRecipeFromChefClaude
+          : getRecipeFromHuggingFace;
+      const recipeMarkdown = await getRecipeFromProvider(ingredientNames);
       setRecipe(recipeMarkdown);
     } catch (error) {
       setRecipeError(
@@ -74,6 +82,22 @@ export default function IngredientsList() {
         />
         <button type="submit">Add ingredient</button>
       </form>
+
+      <div className="provider-selector">
+        <label htmlFor="ai-provider">Recipe provider</label>
+        <select
+          id="ai-provider"
+          value={provider}
+          onChange={event => {
+            setProvider(event.target.value);
+            setRecipeError("");
+          }}
+          disabled={isLoadingRecipe}
+        >
+          <option value="claude">Claude (Anthropic)</option>
+          <option value="hugging-face">Hugging Face</option>
+        </select>
+      </div>
 
       {/* === Show ListIngredients Section if at least 1 valid item exists === */}
       {ingredients.filter(i => i.name.trim() !== "").length > 0 ? (
