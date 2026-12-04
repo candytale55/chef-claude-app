@@ -84,6 +84,13 @@ This project calls the AI providers directly from the browser as a personal port
 | `npm run build` | Create a production build |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
+| `npm test` | Run the unit tests once |
+
+## Testing
+
+The project uses Vitest for focused unit tests covering the capitalization
+utility and the Claude and Hugging Face provider adapters. Tests mock provider
+responses, so they do not use API keys or consume credits.
 
 ## Project structure
 
