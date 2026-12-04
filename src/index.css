@@ -105,6 +105,16 @@ ul.ingredients-list>li {
     cursor: pointer;
 }
 
+.get-recipe-container button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.recipe-error {
+    color: #b42318;
+    margin: 24px 0;
+}
+
 .suggested-recipe-container {
     color: #475467;
     line-height: 28px;

@@ -1,5 +1,5 @@
 import capitalizeWord from '../utils/capitalize' // Utility to capitalize ingredient names
-export default function IngredientsList({ ingredients, getRecipe }) {
+export default function IngredientsList({ ingredients, getRecipe, isLoadingRecipe }) {
 
     // Create list items for each non-empty ingredient with capitalized names
     const ingredientsListItems = ingredients
@@ -23,7 +23,9 @@ export default function IngredientsList({ ingredients, getRecipe }) {
                         <h3>Ready for a recipe?</h3>
                         <p>Generate a recipe with your list of ingredients.</p>
                         {/* Clicking the button triggers the function to show the recipe */}
-                        <button onClick={getRecipe}>Get a recipe</button>
+                        <button onClick={getRecipe} disabled={isLoadingRecipe}>
+                            {isLoadingRecipe ? "Generating..." : "Get a recipe"}
+                        </button>
                     </div>
                 ) : null}
 

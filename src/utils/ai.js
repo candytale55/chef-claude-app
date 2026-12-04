@@ -1,6 +1,5 @@
 // Import the Anthropic SDK for interacting with Claude models
 import Anthropic from "@anthropic-ai/sdk";
-import { HfInference } from "@huggingface/inference";
 
 
 // Define a shared system prompt used by both AI models.
@@ -46,33 +45,49 @@ export async function getRecipeFromChefClaude(ingredientsArray) {
 
 
 
-// Create an instance of Hugging Face Inference SDK  // TODO: It seems HfInference is deprecated - Look into it.
-// const hf = new HfInference(process.env.HF_ACCESS_TOKEN) //TODO add HuggingFace API key
+const huggingFaceToken = import.meta.env.VITE_HF_ACCESS_TOKEN;
 
 
-// Function to get a recipe from Mistral (model hosted on Hugging Face)
-export async function getRecipeFromMistral(ingredientsArray) {
-  // Join ingredients into a comma-separated string for natural language input
-  const ingredientsString = ingredientsArray.join(", "); 
+// Function to get a recipe from a model hosted by Hugging Face
+export async function getRecipeFromHuggingFace(ingredientsArray) {
+  if (!huggingFaceToken) {
+    throw new Error(
+      "Missing VITE_HF_ACCESS_TOKEN. Add it to .env before using Hugging Face."
+    );
+  }
 
-  try {
-
-    // Send a chat-style completion request to the Mistral model
-    const response = await hf.chatCompletion({
-      model: "[ADD MISTRAL MODEL]", // TODO Add Mistral model
+  const ingredientsString = ingredientsArray.join(", ");
+  const response = await fetch("https://router.huggingface.co/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${huggingFaceToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: "openai/gpt-oss-120b:cerebras",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: `I have ${ingredientsString}. Please give me a recipe you'd recommend I make! ` },
+        {
+          role: "user",
+          content: `I have ${ingredientsString}. Please give me a recipe you'd recommend I make!`,
+        },
       ],
       max_tokens: 1024,
-    });
+    }),
+  });
 
-
-    // Return the content of the model's reply
-    return response.choices[0].message.content;
-
-  } catch {
-    // Log any errors to the console (for debugging)
-    console.error(err.message);
+  const responseBody = await response.json();
+  if (!response.ok) {
+    throw new Error(
+      responseBody.error?.message ||
+      `Hugging Face request failed with status ${response.status}.`
+    );
   }
+
+  const recipe = responseBody.choices?.[0]?.message?.content;
+  if (!recipe) {
+    throw new Error("Hugging Face returned an empty recipe response.");
+  }
+
+  return recipe;
 }

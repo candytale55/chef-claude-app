@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid'; // Generates unique IDs for each ingredient
-import { getRecipeFromChefClaude } from '../utils/ai';
+import { getRecipeFromHuggingFace } from '../utils/ai';
 
 
 import ListIngredients from './IngredientsList'; // Component to display the ingredient list and recipe button
@@ -16,19 +16,34 @@ export default function IngredientsList() {
 
   // TODO Change comment
   const [recipe, setRecipe] = useState("");
+  const [recipeError, setRecipeError] = useState("");
+  const [isLoadingRecipe, setIsLoadingRecipe] = useState(false);
 
  
   // TODO Change comment
   async function getRecipe() {
     const ingredientNames = ingredients.map(ing => ing.name); // Extract only names
-    const recipeMarkdown = await getRecipeFromChefClaude(ingredientNames);
-    setRecipe(recipeMarkdown);
+    setRecipeError("");
+    setIsLoadingRecipe(true);
+
+    try {
+      const recipeMarkdown = await getRecipeFromHuggingFace(ingredientNames);
+      setRecipe(recipeMarkdown);
+    } catch (error) {
+      setRecipeError(
+        error instanceof Error
+          ? error.message
+          : "No se pudo generar la receta. Inténtalo de nuevo."
+      );
+    } finally {
+      setIsLoadingRecipe(false);
+    }
   }
   
 
 
   // Handles the form submission when user adds a new ingredient
-  function addIngredient(e) {
+  function addIngredient() {
     if (!inputValue.trim()) return; // Do not add empty or whitespace-only ingredients
 
     const newIngredient = {
@@ -65,8 +80,15 @@ export default function IngredientsList() {
         <ListIngredients
           ingredients={ingredients}
           getRecipe={getRecipe}
+          isLoadingRecipe={isLoadingRecipe}
         />
       ) : null}
+
+      {recipeError && (
+      <p className="recipe-error" role="alert">
+        {recipeError}
+      </p>
+      )}
 
       {/* === Show Recipe Section if toggle is active === */}
       {recipe && <Recipe recipe={recipe} />}
