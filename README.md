@@ -1,12 +1,18 @@
-# React + Vite
+# Chef Claude
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Local setup
 
-Currently, two official plugins are available:
+Copy `.env.example` to `.env`, add the Anthropic and Hugging Face keys, then
+run:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This personal portfolio project intentionally calls both providers directly
+from the browser so it remains a simple local-only Vite app. Variables
+prefixed with `VITE_` are included in the client bundle and can be inspected
+by anyone who accesses a deployed build. This is acceptable only for this
+personal/local demonstration; a public production app must move provider calls
+and secrets to a backend.
