@@ -2,6 +2,11 @@
 
 Chef Claude turns ingredients you have on hand into an AI-generated recipe. Add at least three ingredients, choose Claude or Hugging Face as the provider, and get a recipe formatted in Markdown.
 
+## Purpose
+
+This learning project explores how a frontend configures API keys, calls
+multiple AI providers, handles their responses, and renders generated content.
+
 This project was developed as part of Scrimba's [The AI Engineer
 Path](https://scrimba.com/ai-engineer-path-c02v) coursework.
 
@@ -23,15 +28,15 @@ Path](https://scrimba.com/ai-engineer-path-c02v) coursework.
 
 ### Prerequisites
 
-- Node.js 18 or later
+- Node.js 22.12+ or Node.js 24+
 - An Anthropic API key, a Hugging Face access token, or both, depending on which provider you plan to use
 
 ### API credits
 
 Both providers may require paid API credits. Anthropic accounts can require a
-prepaid balance, and Hugging Face Inference Providers may require credits for
-Free accounts. If a provider rejects requests because of billing, add the
-smallest top-up available on its billing page before testing:
+prepaid balance, and Hugging Face Free accounts currently do not include
+monthly Inference Provider credits. If a provider rejects requests because of
+billing, add the smallest top-up available on its billing page before testing:
 
 - [Anthropic Plans & Billing](https://platform.claude.com/settings/billing)
 - [Hugging Face Billing](https://huggingface.co/settings/billing)
@@ -62,9 +67,13 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Security note
+## ⚠️ Security note
 
 This project calls the AI providers directly from the browser as a personal portfolio demonstration. Vite exposes variables with the `VITE_` prefix in the client bundle, so these credentials must not be used in a public deployment. A production version should send provider requests through a backend and keep API keys on the server. Do not commit `.env` or share a build containing real keys.
+
+For a personal project used only through `localhost`, this exposure is
+generally acceptable. Do not use this architecture for a public production
+application.
 
 ## Tech stack
 
@@ -106,6 +115,8 @@ responses, so they do not use API keys or consume credits.
 │   ├── index.css
 │   └── main.jsx
 ├── .env.example
+├── AGENTS.md
 ├── package.json
+├── src/utils/*.test.js
 └── vite.config.js
 ```
