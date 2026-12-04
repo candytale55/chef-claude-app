@@ -135,9 +135,32 @@ ul.ingredients-list>li {
 
 .suggested-recipe-container {
     color: #475467;
-    line-height: 28px;
-    font-size: 1.125rem;
+    line-height: 1.6;
+    font-size: 1rem;
     font-weight: 400;
+}
+
+.suggested-recipe-container h1,
+.suggested-recipe-container h2,
+.suggested-recipe-container h3 {
+    color: #141413;
+    line-height: 1.25;
+}
+
+.suggested-recipe-container h1 {
+    font-size: 1.75rem;
+}
+
+.suggested-recipe-container h2 {
+    font-size: 1.4rem;
+}
+
+.suggested-recipe-container h3 {
+    font-size: 1.15rem;
+}
+
+.suggested-recipe-container p {
+    margin: 0.75rem 0;
 }
 
 .suggested-recipe-container ul li, 

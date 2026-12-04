@@ -1,18 +1,87 @@
 # Chef Claude
 
-## Local setup
+Chef Claude turns ingredients you have on hand into an AI-generated recipe. Add at least three ingredients, choose Claude or Hugging Face as the provider, and get a recipe formatted in Markdown.
 
-Copy `.env.example` to `.env`, add the Anthropic and Hugging Face keys, then
-run:
+## Features
+
+- Add ingredients to a list; blank entries are ignored.
+- Generate a recipe once at least three ingredients have been added.
+- Choose between Anthropic Claude and Hugging Face.
+- View generated recipes rendered from Markdown.
+- See loading and error feedback while a recipe is being generated.
+
+## Screenshots
+
+| Ingredients and provider selector | Generated recipe |
+|--- | --- |
+| <img src="./docs/claude-chef-screenshot.png" alt="Chef Claude ingredient list and provider selector" width="360"> | <img src="./docs/claude-chef-screenshot-2.png" alt="Chef Claude generated recipe" width="360"> |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 18 or later
+- An Anthropic API key, a Hugging Face access token, or both, depending on which provider you plan to use
+
+### Installation
 
 ```bash
 npm install
+cp .env.example .env
+```
+
+Add the credentials you plan to use to `.env`:
+
+```env
+VITE_ANTHROPIC_API_KEY=your_anthropic_api_key
+VITE_HF_ACCESS_TOKEN=your_hugging_face_access_token
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-This personal portfolio project intentionally calls both providers directly
-from the browser so it remains a simple local-only Vite app. Variables
-prefixed with `VITE_` are included in the client bundle and can be inspected
-by anyone who accesses a deployed build. This is acceptable only for this
-personal/local demonstration; a public production app must move provider calls
-and secrets to a backend.
+Open the local URL printed by Vite.
+
+## Security note
+
+This project calls the AI providers directly from the browser as a personal portfolio demonstration. Vite exposes variables with the `VITE_` prefix in the client bundle, so these credentials must not be used in a public deployment. A production version should send provider requests through a backend and keep API keys on the server. Do not commit `.env` or share a build containing real keys.
+
+## Tech stack
+
+- React 19
+- Vite 6
+- JavaScript
+- Anthropic SDK for Claude requests
+- Hugging Face chat completions API
+- `react-markdown` for recipe rendering
+- `uuid` for ingredient IDs
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Project structure
+
+```text
+.
+├── docs/                 # Project screenshots and documentation
+├── public/               # Static assets
+├── src/
+│   ├── assets/           # App images
+│   ├── components/       # Ingredient form, list, header, and recipe view
+│   ├── utils/            # AI provider requests and helpers
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .env.example
+├── package.json
+└── vite.config.js
+```
