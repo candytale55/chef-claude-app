@@ -2,6 +2,9 @@
 
 Chef Claude turns ingredients you have on hand into an AI-generated recipe. Add at least three ingredients, choose Claude or Hugging Face as the provider, and get a recipe formatted in Markdown.
 
+This project was developed as part of Scrimba's [The AI Engineer
+Path](https://scrimba.com/ai-engineer-path-c02v) coursework.
+
 ## Features
 
 - Add ingredients to a list; blank entries are ignored.
@@ -22,6 +25,20 @@ Chef Claude turns ingredients you have on hand into an AI-generated recipe. Add 
 
 - Node.js 18 or later
 - An Anthropic API key, a Hugging Face access token, or both, depending on which provider you plan to use
+
+### API credits
+
+Both providers may require paid API credits. Anthropic accounts can require a
+prepaid balance, and Hugging Face Inference Providers may require credits for
+Free accounts. If a provider rejects requests because of billing, add the
+smallest top-up available on its billing page before testing:
+
+- [Anthropic Plans & Billing](https://platform.claude.com/settings/billing)
+- [Hugging Face Billing](https://huggingface.co/settings/billing)
+
+There is no universal minimum amount documented for every account, so use the
+minimum offered by the provider's billing page. Never add billing credentials
+or real API keys to this repository.
 
 ### Installation
 

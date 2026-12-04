@@ -1,32 +1,35 @@
+/** Coordinates ingredient entry, provider selection, and recipe generation. */
 import { useState } from 'react';
-import { v4 as uuidv4 } from 'uuid'; // Generates unique IDs for each ingredient
+import { v4 as uuidv4 } from 'uuid';
 import {
   getRecipeFromChefClaude,
   getRecipeFromHuggingFace,
 } from '../utils/ai';
 
 
-import ListIngredients from './IngredientsList'; // Component to display the ingredient list and recipe button
-import Recipe from './Recipe'; // Component to display a hardcoded recipe (used for testing)
+import ListIngredients from './IngredientsList';
+import Recipe from './Recipe';
 
+/** Manages page state for ingredients, provider selection, and generated recipes. */
 export default function IngredientsList() {
 
-  // State: holds the list of ingredients added by the user
   const [ingredients, setIngredients] = useState([]);
 
-  // State: tracks the current value of the input field
   const [inputValue, setInputValue] = useState("");
 
-  // TODO Change comment
   const [recipe, setRecipe] = useState("");
   const [recipeError, setRecipeError] = useState("");
   const [isLoadingRecipe, setIsLoadingRecipe] = useState(false);
   const [provider, setProvider] = useState("claude");
 
- 
-  // TODO Change comment
+  /**
+   * Requests a recipe from the provider selected by the user.
+   *
+   * Loading and error state is kept here so the child action can prevent
+   * duplicate requests and expose provider failures in the UI.
+   */
   async function getRecipe() {
-    const ingredientNames = ingredients.map(ing => ing.name); // Extract only names
+    const ingredientNames = ingredients.map(ing => ing.name);
     setRecipeError("");
     setIsLoadingRecipe(true);
 
@@ -50,25 +53,22 @@ export default function IngredientsList() {
   
 
 
-  // Handles the form submission when user adds a new ingredient
+  /** Adds a trimmed ingredient and clears the controlled input field. */
   function addIngredient() {
-    if (!inputValue.trim()) return; // Do not add empty or whitespace-only ingredients
+    if (!inputValue.trim()) return;
 
     const newIngredient = {
-      id: uuidv4(), // Unique identifier for the ingredient
-      name: inputValue.trim() // Trimmed ingredient name
+      id: uuidv4(),
+      name: inputValue.trim()
     };
 
-    // Add new ingredient to the existing list
     setIngredients(prev => [...prev, newIngredient]);
 
-    // Clear the input field after adding
     setInputValue("");
   }
 
   return (
     <main>
-      {/* === Ingredient Input Form === */}
       <form className='add-ingredient-form' action={addIngredient}>
         <label htmlFor='input-ingredient'></label>
         <input
@@ -78,7 +78,7 @@ export default function IngredientsList() {
           aria-label='Add ingredient'
           name='ingredient'
           value={inputValue}
-          onChange={e => setInputValue(e.target.value)} // Update state as user types
+          onChange={e => setInputValue(e.target.value)}
         />
         <button type="submit">Add ingredient</button>
       </form>
@@ -99,7 +99,6 @@ export default function IngredientsList() {
         </select>
       </div>
 
-      {/* === Show ListIngredients Section if at least 1 valid item exists === */}
       {ingredients.filter(i => i.name.trim() !== "").length > 0 ? (
         <ListIngredients
           ingredients={ingredients}
@@ -114,7 +113,6 @@ export default function IngredientsList() {
       </p>
       )}
 
-      {/* === Show Recipe Section if toggle is active === */}
       {recipe && <Recipe recipe={recipe} />}
     </main>
   );
