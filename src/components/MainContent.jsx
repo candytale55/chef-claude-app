@@ -22,6 +22,15 @@ export default function IngredientsList() {
   const [isLoadingRecipe, setIsLoadingRecipe] = useState(false);
   const [provider, setProvider] = useState("claude");
 
+  /** Resets the current recipe session without reloading the page. */
+  function clearApp() {
+    setIngredients([]);
+    setInputValue("");
+    setRecipe("");
+    setRecipeError("");
+    setProvider("claude");
+  }
+
   /**
    * Requests a recipe from the provider selected by the user.
    *
@@ -98,6 +107,22 @@ export default function IngredientsList() {
           <option value="hugging-face">Hugging Face</option>
         </select>
       </div>
+
+      <button
+        className="clear-app-button"
+        type="button"
+        onClick={clearApp}
+        disabled={
+          isLoadingRecipe ||
+          (ingredients.length === 0 &&
+            !inputValue &&
+            !recipe &&
+            !recipeError &&
+            provider === "claude")
+        }
+      >
+        Start over
+      </button>
 
       {ingredients.filter(i => i.name.trim() !== "").length > 0 ? (
         <ListIngredients
