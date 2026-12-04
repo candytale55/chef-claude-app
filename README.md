@@ -20,9 +20,9 @@ Path](https://scrimba.com/ai-engineer-path-c02v) coursework.
 
 ## Screenshots
 
-| Ingredients and provider selector | Generated recipe |
-|--- | --- |
-| <img src="./docs/claude-chef-screenshot.png" alt="Chef Claude ingredient list and provider selector" width="360"> | <img src="./docs/claude-chef-screenshot-2.png" alt="Chef Claude generated recipe" width="360"> |
+| Ingredients and provider selector | Claude-generated recipe | Hugging Face-generated recipe |
+| --- | --- | --- |
+| <img src="./docs/claude-chef-screenshot.png" alt="Chef Claude ingredient list and provider selector" width="280"> | <img src="./docs/claude-chef-screenshot-2.png" alt="Claude-generated recipe" width="280"> | <img src="./docs/claude-chef-screenshot-3.png" alt="Hugging Face-generated recipe" width="280"> |
 
 ## Getting started
 
